@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Aura Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --header-bg: #1e1e24;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --logout: #f97316;
+            --page-bg: #e8e8ec;
+            --card: #fff;
+            --border: #d4d4d8;
+            --text: #1a1a1f;
+            --muted: #6b6b76;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--page-bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .topbar {
+            background: var(--header-bg);
+            color: #fff;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .topbar h1 { font-size: 1.05rem; font-weight: 600; }
+        .topbar a {
+            color: var(--logout);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .topbar a:hover { text-decoration: underline; }
+        .topbar nav a { color: #aaa; margin-right: 1rem; }
+        .topbar nav a:hover { color: #fff; }
+
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1.25rem 2.5rem; }
+
+        .search-wrap { margin-bottom: 1rem; }
+        .search-wrap input {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: var(--card);
+        }
+        .search-wrap input::placeholder { color: #9ca3af; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,.04);
+        }
+        .card h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 1.25rem;
+        }
+        @media (max-width: 640px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+        .field label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 0.35rem;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 0.55rem 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .field-full { grid-column: 1 / -1; }
+
+        .btn-save {
+            margin-top: 1rem;
+            padding: 0.55rem 1.35rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-save:hover { background: var(--accent-hover); }
+        .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .btn-ghost {
+            margin-top: 1rem;
+            margin-left: 0.5rem;
+            padding: 0.55rem 1rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .btn-ghost:hover { background: #f4f4f5; }
+
+        .msg { font-size: 0.85rem; margin-top: 0.75rem; min-height: 1.25rem; }
+        .msg.err { color: #b91c1c; }
+        .msg.ok { color: #15803d; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.65rem 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+        .thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #f4f4f5;
+        }
+        .actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .actions button {
+            padding: 0.25rem 0.55rem;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+        }
+        .actions button.danger { color: #b91c1c; border-color: #fecaca; }
+        .actions button.primary { color: var(--accent); border-color: #bfdbfe; }
+        .empty-row td { color: var(--muted); text-align: center; padding: 1.5rem; }
+
+        .hint { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
+        .admin-layout { display:grid; grid-template-columns:minmax(240px,260px) 1fr; gap:1.5rem; min-height:100vh; background:#f3f4f6; padding:1.5rem; }
+        .admin-sidebar { background:#0f172a; color:#e2e8f0; border-radius:1.5rem; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; }
+        .sidebar-brand { font-size:1.3rem; font-weight:700; margin-bottom:1rem; color:#fff; }
+        .sidebar-nav { display:flex; flex-direction:column; gap:.5rem; }
+        .sidebar-nav a { display:block; color:#cbd5e1; text-decoration:none; padding:.85rem 1rem; border-radius:10px; transition:background .2s ease,color .2s ease; }
+        .sidebar-nav a.active, .sidebar-nav a:hover { background:#1e293b; color:#fff; }
+        .sidebar-note { margin-top:1rem; font-size:.9rem; line-height:1.7; color:#94a3b8; }
+        .sidebar-footer { margin-top:1.5rem; }
+        .logout-btn { width:100%; border:none; border-radius:10px; background:#ef4444; color:#fff; padding:.95rem 1rem; font-weight:700; cursor:pointer; }
+        .admin-content { padding:0; }
+        .page-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+        .page-head h1 { margin:0; font-size:2rem; }
+        .eyebrow { display:block; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:#94a3b8; margin-bottom:0.45rem; }
+        .wrap { max-width:100%; margin:0; padding:0; }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div>
+                <div class="sidebar-brand">Admin Panel</div>
+                <nav class="sidebar-nav">
+                    <a href="admin.html">Dashboard</a>
+                    <a href="admin-products.html" class="active">Manage Products</a>
+                    <a href="admin.html#orders">Orders</a>
+                    <a href="admin.html#feedback">Feedback</a>
+                </nav>
+                <p class="sidebar-note">Manage your catalog inventory from the same admin panel style.</p>
+            </div>
+            <div class="sidebar-footer">
+                <button type="button" class="logout-btn" id="linkLogout">Logout</button>
+            </div>
+        </aside>
+
+        <div class="wrap admin-content">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow">Products</span>
+                    <h1>Manage inventory</h1>
+                </div>
+            </div>
+            <div class="search-wrap">
+                <input type="search" id="searchInput" placeholder="Search product..." autocomplete="off">
+            </div>
+
+        <section class="card">
+            <h2>Add / Edit Product</h2>
+            <form id="productForm">
+                <input type="hidden" id="editId" value="">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fName">Product name</label>
+                        <input id="fName" name="name" placeholder="Product Name" required>
+                    </div>
+                    <div class="field">
+                        <label for="fPrice">Price (₹)</label>
+                        <input id="fPrice" name="price" type="number" min="0" step="1" placeholder="Price" required>
+                    </div>
+                    <div class="field">
+                        <label for="fCategory">Category</label>
+                        <select id="fCategory" name="category" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fImage">Image</label>
+                        <input id="fImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                        <p class="hint">JPEG / PNG / Webp. Stored in this browser for the demo (no server DB). Max ~900 KB recommended.</p>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save" id="btnSave">Save Product</button>
+                <button type="button" class="btn-ghost" id="btnClearForm">Clear form</button>
+                <p class="msg" id="formMsg"></p>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Inventory</h2>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        (function () {
+            var MAX_FILE = 950000;
+            var pendingImageDataUrl = null;
+            var bootStarted = false;
+
+            function requireAdmin() {
+                if (typeof isAdminSession === 'function' && !isAdminSession()) {
+                    window.location.href = 'admin.html';
+                    return false;
+                }
+                return true;
+            }
+
+            function setMsg(el, text, ok) {
+                el.textContent = text || '';
+                el.className = 'msg' + (ok ? ' ok' : text ? ' err' : '');
+            }
+
+            function fillCategorySelect() {
+                var sel = document.getElementById('fCategory');
+                var base = (typeof window.AURA_DEFAULT_CATEGORIES !== 'undefined' && window.AURA_DEFAULT_CATEGORIES.length)
+                    ? window.AURA_DEFAULT_CATEGORIES.slice()
+                    : ['Rings', 'Necklaces'];
+                if (typeof categories !== 'undefined') {
+                    categories.forEach(function (c) {
+                        if (base.indexOf(c) === -1) base.push(c);
+                    });
+                }
+                base.sort();
+                sel.innerHTML = '<option value="">Select Category</option>';
+                base.forEach(function (c) {
+                    var o = document.createElement('option');
+                    o.value = c;
+                    o.textContent = c;
+                    sel.appendChild(o);
+                });
+            }
+
+            function nextProductId() {
+                if (!products.length) return 1;
+                return Math.max.apply(null, products.map(function (p) { return Number(p.id) || 0; })) + 1;
+            }
+
+            function clearForm() {
+                document.getElementById('editId').value = '';
+                document.getElementById('fName').value = '';
+                document.getElementById('fPrice').value = '';
+                document.getElementById('fCategory').value = '';
+                document.getElementById('fImage').value = '';
+                pendingImageDataUrl = null;
+                setMsg(document.getElementById('formMsg'), '', true);
+            }
+
+            function renderTable(filter) {
+                var tb = document.getElementById('productTableBody');
+                var fallback = (window.AURA_DEFAULT_PRODUCT_IMG || '').replace(/'/g, "\\'");
+                var q = (filter || '').toLowerCase().trim();
+                var rows = products.filter(function (p) {
+                    if (!q) return true;
+                    return (p.name + ' ' + p.category + ' ' + p.price).toLowerCase().indexOf(q) !== -1;
+                });
+                if (!rows.length) {
+                    tb.innerHTML = '<tr class="empty-row"><td colspan="6">No products match.</td></tr>';
+                    return;
+                }
+                tb.innerHTML = rows.map(function (p, i) {
+                    var src = p.img || '';
+                    var esc = function (s) {
+                        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+                    };
+                    return (
+                        '<tr data-id="' + p.id + '">' +
+                        '<td>' + (i + 1) + '</td>' +
+                        '<td><img class="thumb" src="' + esc(src) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + fallback + '\'"></td>' +
+                        '<td>' + esc(p.name) + '</td>' +
+                        '<td>₹' + Number(p.price).toLocaleString() + '</td>' +
+                        '<td>' + esc(p.category) + '</td>' +
+                        '<td class="actions">' +
+                        '<button type="button" class="primary" data-act="edit" data-id="' + p.id + '">Edit</button>' +
+                        '<button type="button" class="danger" data-act="del" data-id="' + p.id + '">Delete</button>' +
+                        '</td></tr>'
+                    );
+                }).join('');
+
+                tb.querySelectorAll('button[data-act]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var id = Number(btn.getAttribute('data-id'));
+                        if (btn.getAttribute('data-act') === 'edit') loadEdit(id);
+                        else if (btn.getAttribute('data-act') === 'del') removeProduct(id);
+                    });
+                });
+            }
+
+            function loadEdit(id) {
+                var p = products.find(function (x) { return x.id === id; });
+                if (!p) return;
+                document.getElementById('editId').value = String(id);
+                document.getElementById('fName').value = p.name;
+                document.getElementById('fPrice').value = p.price;
+                document.getElementById('fCategory').value = p.category;
+                document.getElementById('fImage').value = '';
+                pendingImageDataUrl = null;
+                setMsg(document.getElementById('formMsg'), 'Editing product #' + id + '. Choose a new image or keep existing.', true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function removeProduct(id) {
+                if (!confirm('Remove this product from the catalog?')) return;
+                var idx = products.findIndex(function (p) { return p.id === id; });
+                if (idx === -1) return;
+                products.splice(idx, 1);
+                if (window.__auraFeaturedIds) {
+                    window.__auraFeaturedIds = window.__auraFeaturedIds.filter(function (x) { return x !== id; });
+                }
+                persistCatalogFromManager();
+                fillCategorySelect();
+                renderTable(document.getElementById('searchInput').value);
+                setMsg(document.getElementById('formMsg'), 'Product removed.', true);
+            }
+
+            function readImageFile(file, cb) {
+                if (!file) {
+                    cb(null);
+                    return;
+                }
+                if (file.size > MAX_FILE) {
+                    cb(new Error('Image is too large. Use a file under about 2 MB or compress it.'));
+                    return;
+                }
+                var r = new FileReader();
+                r.onload = function () { cb(null, r.result); };
+                r.onerror = function () { cb(new Error('Could not read the file.')); };
+                r.readAsDataURL(file);
+            }
+
+            function boot() {
+                if (bootStarted) return;
+                if (!requireAdmin()) return;
+                bootStarted = true;
+                fillCategorySelect();
+                renderTable('');
+
+                document.getElementById('linkLogout').addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (typeof adminLogout === 'function') adminLogout();
+                    window.location.href = 'admin.html';
+                });
+
+                document.getElementById('searchInput').addEventListener('input', function () {
+                    renderTable(this.value);
+                });
+
+                document.getElementById('fImage').addEventListener('change', function () {
+                    var f = this.files && this.files[0];
+                    var msg = document.getElementById('formMsg');
+                    pendingImageDataUrl = null;
+                    if (!f) return;
+                    readImageFile(f, function (err, dataUrl) {
+                        if (err) {
+                            setMsg(msg, err.message, false);
+                            document.getElementById('fImage').value = '';
+                            return;
+                        }
+                        pendingImageDataUrl = dataUrl;
+                        setMsg(msg, 'Image ready to save.', true);
+                    });
+                });
+
+                document.getElementById('btnClearForm').addEventListener('click', clearForm);
+
+                document.getElementById('productForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var msg = document.getElementById('formMsg');
+                    var name = document.getElementById('fName').value.trim();
+                    var price = Number(document.getElementById('fPrice').value);
+                    var category = document.getElementById('fCategory').value;
+                    var editId = document.getElementById('editId').value.trim();
+
+                    if (!name || !category || !Number.isFinite(price) || price < 0) {
+                        setMsg(msg, 'Please fill name, price, and category.', false);
+                        return;
+                    }
+
+                    function finishSave(imgSrc) {
+                        if (editId) {
+                            var id = Number(editId);
+                            var ex = products.find(function (p) { return p.id === id; });
+                            if (!ex) {
+                                setMsg(msg, 'Product not found.', false);
+                                return;
+                            }
+                            ex.name = name;
+                            ex.price = price;
+                            ex.category = category;
+                            ex.img = imgSrc;
+                        } else {
+                            if (!imgSrc) {
+                                setMsg(msg, 'Please choose an image for a new product.', false);
+                                return;
+                            }
+                            products.push({
+                                id: nextProductId(),
+                                name: name,
+                                price: price,
+                                category: category,
+                                img: imgSrc
+                            });
+                        }
+                        persistCatalogFromManager();
+                        fillCategorySelect();
+                        clearForm();
+                        renderTable(document.getElementById('searchInput').value);
+                        setMsg(msg, 'Saved.', true);
+                    }
+
+                    if (pendingImageDataUrl) {
+                        finishSave(pendingImageDataUrl);
+                        pendingImageDataUrl = null;
+                        document.getElementById('fImage').value = '';
+                        return;
+                    }
+
+                    if (editId) {
+                        var id = Number(editId);
+                        var ex = products.find(function (p) { return p.id === id; });
+                        finishSave(ex ? ex.img : (window.AURA_DEFAULT_PRODUCT_IMG || ''));
+                    } else {
+                        setMsg(msg, 'Choose an image file for new products.', false);
+                    }
+                });
+            }
+
+            if (window.__auraCatalogLoadedFlag) boot();
+            else window.addEventListener('auraCatalogLoaded', function () { boot(); }, { once: true });
+        })();
+    </script>
+</body>
+</html>

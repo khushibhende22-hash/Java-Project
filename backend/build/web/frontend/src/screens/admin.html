@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store console | Aura Jewellery</title>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --admin-surface: #ffffff; --admin-bg: #f8fafc; --admin-panel: #0f172a; --admin-panel-light: #1e293b; --admin-text: #111827; --admin-muted: #6b7280; --admin-success: #16a34a; --admin-danger: #dc2626; }
+        .login-wrap { max-width: 420px; margin: 4rem auto; }
+        .admin-page { min-height: calc(100vh - 96px); padding: 1.5rem 0 0; background: var(--admin-bg); }
+        .admin-grid { display:grid; grid-template-columns:minmax(240px, 280px) 1fr; gap:1.5rem; align-items:start; }
+        .admin-grid.unauthenticated { grid-template-columns:1fr; }
+        .admin-grid.unauthenticated .admin-sidebar { display:none; }
+        .admin-main.centered { display:flex; align-items:center; justify-content:center; min-height: calc(100vh - 96px); }
+        .admin-sidebar { background: var(--admin-panel); color: #e2e8f0; border-radius: 1.5rem; padding: 1.5rem; display:flex; flex-direction:column; justify-content:space-between; min-height: calc(100vh - 4rem); position:sticky; top:1rem; }
+        .admin-sidebar .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .08em; margin-bottom: 1.25rem; color: #fff; }
+        .admin-sidebar nav { display:flex; flex-direction:column; gap: 0.5rem; }
+        .admin-sidebar nav a { display:block; color: #cbd5e1; text-decoration:none; padding: 0.85rem 1rem; border-radius: 12px; transition: background .2s ease, color .2s ease; }
+        .admin-sidebar nav a.active, .admin-sidebar nav a:hover { background: var(--admin-panel-light); color: #fff; }
+        .admin-sidebar .sidebar-note { margin-top: 1.25rem; font-size: 0.9rem; line-height: 1.7; color: #94a3b8; }
+        .admin-sidebar .admin-logout { width: 100%; margin-top: 1rem; background: var(--admin-danger); color: #fff; border: none; border-radius: 12px; font-weight: 700; padding: 0.9rem 1rem; cursor: pointer; }
+        .admin-main { padding: 0; }
+        .admin-page-section { display: none; }
+        .admin-page-section.active { display: block; }
+        .admin-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+        .admin-header h1 { font-size:2.3rem; margin:0; }
+        .eyebrow { display:block; font-size:0.82rem; letter-spacing:0.22em; text-transform:uppercase; color:#6b7280; margin-bottom:0.6rem; }
+        .admin-actions { display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; }
+        .status-card { background:#fff; border:1px solid rgba(26,26,26,.08); border-radius:1.5rem; padding:1.5rem; margin-bottom:1.5rem; }
+        .status-card .title { font-size:0.82rem; text-transform:uppercase; letter-spacing:0.18em; color:#6b7280; margin-bottom:0.85rem; }
+        .status-tag { display:inline-flex; align-items:center; justify-content:center; padding:0.95rem 1.25rem; border-radius:999px; font-size:1.2rem; font-weight:800; letter-spacing:0.06em; }
+        .status-tag.running { background:#ecfdf5; color:#15803d; }
+        .status-tag.closed { background:#fee2e2; color:#b91c1c; }
+        .status-actions { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem; }
+        .status-actions button { display:inline-flex; align-items:center; justify-content:center; min-width:142px; padding:1rem 1.75rem; border:none; border-radius:999px; font-family:'Cinzel', serif; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; background: #111; color: var(--aura-gold); }
+        .status-actions button:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); background: #222; }
+        .status-actions button.active { background: #111; color: var(--aura-gold); }
+        .aura-btn-secondary {
+            background: #111;
+            color: var(--aura-gold);
+        }
+        .aura-btn-secondary:hover:not(:disabled) { background: #222; }
+        .admin-header + .aura-lead { max-width:760px; margin-bottom:1.25rem; }
+        .dash { display: none; }
+        .dash.show { display: block; }
+        .stat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 2rem; }
+        .stat { background: #fff; border: 1px solid rgba(26,26,26,.08); border-radius: 14px; padding: 1.25rem; }
+        .stat b { display: block; font-size: 1.6rem; font-family: 'Cinzel', serif; }
+        .stat span { font-size: 0.7rem; letter-spacing: .16em; text-transform: uppercase; color: #888; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid rgba(26,26,26,.08); }
+        th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #f0ebe3; vertical-align: top; }
+        th { font-size: 0.65rem; letter-spacing: .14em; text-transform: uppercase; color: #777; background: #faf8f4; }
+        .pill { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.65rem; letter-spacing: .08em; text-transform: uppercase; background: #eee; }
+        .section-title { font-family: 'Cinzel', serif; font-size: 1.15rem; margin: 2rem 0 0.75rem; }
+        .hint { font-size: 0.8rem; color: #777; margin-top: 0.75rem; }
+        code { background: #f4f0e8; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.8rem; }
+        #catalogJson { width: 100%; min-height: 180px; font-family: ui-monospace, monospace; font-size: 0.75rem; padding: 1rem; border: 1px solid #e4dfd6; border-radius: 12px; background: #faf9f7; }
+        .catalog-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.75rem; }
+        .adv-json { margin-top: 2rem; border: 1px solid rgba(26,26,26,.1); border-radius: 12px; padding: 0.75rem 1rem; background: #faf9f7; }
+        .adv-json summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; color: #555; }
+        .adv-json[open] summary { margin-bottom: 0.75rem; }
+
+        #pmSection { margin-top: 0.5rem; }
+        .pm-search input {
+            width: 100%;
+            max-width: 520px;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e4dfd6;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+        .pm-search input::placeholder { color: #aaa; }
+        .pm-card { margin-top: 1rem; padding: 1.35rem 1.5rem !important; }
+        .pm-card h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; margin: 0 0 1rem; letter-spacing: 0.04em; }
+        .pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+        @media (max-width: 700px) { .pm-grid { grid-template-columns: 1fr; } }
+        .pm-field label { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #777; margin-bottom: 0.35rem; }
+        .pm-field input, .pm-field select { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #e4dfd6; border-radius: 10px; font-size: 0.9rem; font-family: inherit; }
+        .pm-field-full { grid-column: 1 / -1; }
+        .pm-hint { font-size: 0.72rem; color: #888; margin-top: 0.35rem; }
+        .pm-msg { font-size: 0.85rem; margin-top: 0.75rem; min-height: 1.1rem; }
+        .pm-msg.err { color: #b42318; }
+        .pm-msg.ok { color: #166534; }
+        .pm-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+        .pm-btn-edit, .pm-btn-del {
+            padding: 0.3rem 0.65rem;
+            font-size: 0.72rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            border: 1px solid #e4dfd6;
+            background: #fff;
+            transition: background .2s ease, transform .2s ease;
+        }
+        .pm-btn-edit:hover, .pm-btn-del:hover { transform: translateY(-1px); background: #f8fafc; }
+        .pm-btn-edit { color: #1a1a1a; border-color: #d4af37; }
+        .pm-btn-del { color: #b42318; border-color: #fecaca; }
+        .pm-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; background: #f4f0e8; }
+        .pm-empty td { text-align: center; color: #999; padding: 1.5rem !important; }
+        .pm-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+        .pm-table-wrap table { margin: 0; }
+    </style>
+</head>
+<body class="aura-body">
+    <main class="admin-page">
+        <div class="admin-grid container">
+            <aside class="admin-sidebar">
+                <div>
+                    <div class="brand">Admin Panel</div>
+                    <nav class="admin-nav">
+                        <a href="#dashboard" data-admin-page="dashboard" class="active">Dashboard</a>
+                        <a href="#products" data-admin-page="products">Products</a>
+                        <a href="#orders" data-admin-page="orders">Orders</a>
+                        <a href="#feedback" data-admin-page="feedback">Feedback</a>
+                        <a href="#results" data-admin-page="results">Results</a>
+                    </nav>
+                    <p class="sidebar-note">Monitor orders, feedback, and inventory from one modern admin panel layout.</p>
+                </div>
+                <button type="button" class="admin-logout" id="adLogout">Log out</button>
+            </aside>
+
+            <section class="admin-main">
+                <div id="gate" class="login-wrap aura-card">
+                    <h1 style="font-size:1.35rem;">Boutique console</h1>
+                    <label class="aura-label" for="adPass">Passphrase</label>
+                    <input class="aura-input" type="password" id="adPass" autocomplete="current-password" placeholder="Enter passphrase">
+
+                    <button type="button" class="aura-btn-primary" style="width:100%;margin-top:1rem;" id="adLogin">Unlock</button>
+                    <p id="adErr" class="hint" style="color:#b42318;"></p>
+                </div>
+
+                <div id="dash" class="dash">
+                    <section id="dashboardPage" class="admin-page-section active">
+                        <div class="admin-header">
+                            <div>
+                                <span class="eyebrow">Welcome, admin</span>
+                                <h1>Store dashboard</h1>
+                            </div>
+                        </div>
+                        <p class="aura-lead">Orders and feedback are read from this browser. Add or edit jewellery in the catalog below — updates apply to the shop and home page.</p>
+
+                        <div class="stat-grid">
+                            <div class="stat"><b id="stOrders">0</b><span>Orders</span></div>
+                            <div class="stat"><b id="stFb">0</b><span>Feedback</span></div>
+                            <div class="stat"><b id="stUsers">0</b><span>Registered accounts</span></div>
+                            <div class="stat"><b id="stProducts">0</b><span>Catalog items</span></div>
+                        </div>
+
+                        <section class="status-card">
+                            <div class="title">Store status</div>
+                            <div class="status-tag running" id="storeStatusTag">RUNNING</div>
+                            <div class="status-actions">
+                                <button type="button" class="aura-btn-primary" id="btnOpenStore">Open store</button>
+                                <button type="button" class="aura-btn-secondary" id="btnCloseStore">Close store</button>
+                            </div>
+                        </section>
+
+                        <section class="status-card">
+                            <div class="title">Quick shortcuts</div>
+                            <div class="status-actions">
+                                <button type="button" class="aura-btn-primary" data-admin-page="products">Manage products</button>
+                                <button type="button" class="aura-btn-secondary" data-admin-page="orders">View orders</button>
+                                <button type="button" class="aura-btn-secondary" data-admin-page="feedback">Review feedback</button>
+                            </div>
+                        </section>
+                    </section>
+
+                    <section id="productsPage" class="admin-page-section">
+                        <div class="admin-header">
+                            <div>
+                                <span class="eyebrow">Products</span>
+                                <h1>Product manager</h1>
+                            </div>
+                        </div>
+                        <p class="aura-lead">Search, add, or update catalogue products that appear in the storefront.</p>
+
+                        <div id="pmSection">
+                            <div class="pm-search">
+                                <input type="search" id="pmSearch" placeholder="Search product…" autocomplete="off" aria-label="Search products">
+                            </div>
+
+                            <div class="aura-card pm-card">
+                                <h3>Add / Edit product</h3>
+                                <form id="pmForm">
+                                    <input type="hidden" id="pmEditId" value="">
+                                    <div class="pm-grid">
+                                        <div class="pm-field">
+                                            <label for="pmId">Product ID</label>
+                                            <input id="pmId" type="number" min="1" placeholder="Optional custom ID">
+                                        </div>
+                                        <div class="pm-field">
+                                            <label for="pmName">Product name</label>
+                                            <input id="pmName" placeholder="Product name" required>
+                                        </div>
+                                        <div class="pm-field">
+                                            <label for="pmPrice">Price (₹)</label>
+                                            <input id="pmPrice" type="number" min="0" step="1" placeholder="Price" required>
+                                        </div>
+                                        <div class="pm-field">
+                                            <label for="pmCategory">Category</label>
+                                            <select id="pmCategory" required>
+                                                <option value="">Select category</option>
+                                            </select>
+                                        </div>
+                                        <div class="pm-field pm-field-full">
+                                            <label for="pmImage">Image</label>
+                                            <input id="pmImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                                            <p class="pm-hint">JPEG, PNG, or WebP — about 2 MB max recommended for smooth loading.</p>
+                                        </div>
+                                        <div class="pm-field pm-field-full">
+                                            <label for="pmDetails">Product details</label>
+                                            <textarea id="pmDetails" rows="3" placeholder="Describe this product"></textarea>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="aura-btn-primary" id="pmSaveBtn" style="margin-top:0.25rem;">Save product</button>
+                                    <button type="button" class="aura-btn-ghost" id="pmClearBtn" style="margin-top:0.25rem;margin-left:0.5rem;">Clear form</button>
+                                    <p class="pm-msg" id="pmFormMsg"></p>
+                                </form>
+                            </div>
+
+                            <div class="aura-card pm-card" style="margin-top:1rem;">
+                                <h3>Inventory</h3>
+                                <div class="pm-table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Image</th>
+                                                <th>Name</th>
+                                                <th>Price</th>
+                                                <th>Category</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="pmTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="ordersPage" class="admin-page-section">
+                        <div class="admin-header">
+                            <div>
+                                <span class="eyebrow">Orders</span>
+                                <h1>Recent orders</h1>
+                            </div>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead><tr><th>ID</th><th>When</th><th>Customer</th><th>Items</th><th>Total</th><th>Action</th></tr></thead>
+                                <tbody id="tbOrders"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="feedbackPage" class="admin-page-section">
+                        <div class="admin-header">
+                            <div>
+                                <span class="eyebrow">Feedback</span>
+                                <h1>Customer feedback</h1>
+                            </div>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead><tr><th>When</th><th>From</th><th>Rating</th><th>Message</th><th>Action</th></tr></thead>
+                                <tbody id="tbFb"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="resultsPage" class="admin-page-section">
+                        <div class="admin-header">
+                            <div>
+                                <span class="eyebrow">Results</span>
+                                <h1>Store results</h1>
+                            </div>
+                        </div>
+                        <p class="aura-lead">Review your latest store performance at a glance.</p>
+                        <div class="stat-grid">
+                            <div class="stat"><b id="rsOrders">0</b><span>Total orders</span></div>
+                            <div class="stat"><b id="rsFb">0</b><span>Feedback items</span></div>
+                            <div class="stat"><b id="rsUsers">0</b><span>Registered users</span></div>
+                            <div class="stat"><b id="rsProducts">0</b><span>Catalog items</span></div>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat"><b id="rsAvgOrder">₹0</b><span>Average order value</span></div>
+                            <div class="stat"><b id="rsTopCategory">N/A</b><span>Top category</span></div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="aura-footer-mini">© 2026 Aura Jewellery · Demo admin</footer>
+    <script src="../assets/script.js"></script>
+    <script src="../assets/admin-console-products.js"></script>
+    <script>
+        (function () {
+            var __adminBackendOrdersLoaded = false;
+            var __adminBackendFeedbackLoaded = false;
+            var __adminStoreStatus = localStorage.getItem('auraStoreStatus') || 'running';
+
+            function esc(s) {
+                return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            }
+            function updateStoreStatusDisplay() {
+                var tag = document.getElementById('storeStatusTag');
+                if (!tag) return;
+                if (__adminStoreStatus === 'closed') {
+                    tag.textContent = 'CLOSED';
+                    tag.className = 'status-tag closed';
+                } else {
+                    tag.textContent = 'RUNNING';
+                    tag.className = 'status-tag running';
+                }
+            }
+            function setStoreStatus(value) {
+                __adminStoreStatus = value;
+                localStorage.setItem('auraStoreStatus', value);
+                updateStoreStatusDisplay();
+            }
+            function fmt(d) {
+                try { return new Date(d).toLocaleString(); } catch (e) { return d; }
+            }
+            async function loadAdminBackendData() {
+                var dbOrders = await fetchBackendOrders();
+                if (dbOrders !== null) {
+                    window.__adminBackendOrders = dbOrders;
+                    __adminBackendOrdersLoaded = true;
+                }
+                var dbFeedback = await fetchBackendFeedback();
+                if (dbFeedback !== null) {
+                    window.__adminBackendFeedback = dbFeedback;
+                    __adminBackendFeedbackLoaded = true;
+                }
+            }
+            function render() {
+                var orders = [];
+                if (__adminBackendOrdersLoaded) {
+                    orders = (window.__adminBackendOrders || []).concat(getOrders());
+                } else {
+                    orders = getOrders();
+                }
+                var fb = [];
+                if (__adminBackendFeedbackLoaded) {
+                    fb = (window.__adminBackendFeedback || []).concat(getFeedback());
+                } else {
+                    fb = getFeedback();
+                }
+                var users = JSON.parse(localStorage.getItem('auraUsers') || '[]');
+                document.getElementById('stOrders').textContent = orders.length;
+                document.getElementById('stFb').textContent = fb.length;
+                document.getElementById('stUsers').textContent = users.length;
+                var stP = document.getElementById('stProducts');
+                if (stP && typeof products !== 'undefined') stP.textContent = products.length;
+                updateResultsSection(orders, fb, users);
+
+                var oBody = document.getElementById('tbOrders');
+                oBody.innerHTML = orders.length ? orders.map(function (o, idx) {
+                    var cust = (o.customer && (o.customer.name || o.customer.email)) || o.customerName || o.customerEmail || '—';
+                    var ic = (o.items || []).reduce(function (n, it) { return n + ((it.qty || it.quantity) || 0); }, 0);
+                    var source = String(o.id || '').startsWith('ORD-') ? 'local' : 'db';
+                    return '<tr data-id="' + esc(o.id) + '" data-source="' + source + '"><td><span class="pill">' + esc(o.id) + '</span></td><td>' + esc(fmt(o.createdAt)) + '</td><td>' + esc(cust) + '</td><td>' + ic + ' pc</td><td>₹' + (o.total || 0).toLocaleString() + '</td><td><button type="button" class="pm-btn-del" data-act="del-order" data-index="' + idx + '">Delete</button></td></tr>';
+                }).join('') : '<tr><td colspan="6" style="color:#888;">No orders yet.</td></tr>';
+
+                var fBody = document.getElementById('tbFb');
+                fBody.innerHTML = fb.length ? fb.map(function (f, idx) {
+                    var source = String(f.id || '').startsWith('FB-') ? 'local' : 'db';
+                    return '<tr data-id="' + esc(f.id) + '" data-source="' + source + '"><td>' + esc(fmt(f.createdAt)) + '</td><td>' + esc(f.name) + '<br><span style="color:#999;font-size:.75rem;">' + esc(f.email) + '</span></td><td>' + (f.rating || '—') + ' ★</td><td>' + esc(f.message) + '</td><td><button type="button" class="pm-btn-del" data-act="del-feedback" data-index="' + idx + '">Delete</button></td></tr>';
+                }).join('') : '<tr><td colspan="5" style="color:#888;">No feedback yet.</td></tr>';
+            }
+
+            function fillCatalogEditor() {
+                var ta = document.getElementById('catalogJson');
+                if (!ta || typeof products === 'undefined') return;
+                var ids = (window.__auraFeaturedIds && window.__auraFeaturedIds.length)
+                    ? window.__auraFeaturedIds
+                    : products.slice(0, 4).map(function (p) { return p.id; });
+                ta.value = JSON.stringify({ featuredIds: ids, products: products }, null, 2);
+            }
+
+            function updateResultsSection(orders, fb, users) {
+                var totalValue = orders.reduce(function (sum, order) { return sum + (order.total || 0); }, 0);
+                var avgOrder = orders.length ? Math.round(totalValue / orders.length) : 0;
+                var topCategory = 'N/A';
+                if (typeof products !== 'undefined' && products.length) {
+                    var buckets = products.reduce(function (acc, p) {
+                        var cat = p.category || 'Other';
+                        acc[cat] = (acc[cat] || 0) + 1;
+                        return acc;
+                    }, {});
+                    topCategory = Object.keys(buckets).sort(function (a, b) { return buckets[b] - buckets[a]; })[0] || 'N/A';
+                }
+                var elOrders = document.getElementById('rsOrders');
+                if (elOrders) elOrders.textContent = orders.length;
+                var elFb = document.getElementById('rsFeedback');
+                if (elFb) elFb.textContent = fb.length;
+                var elUsers = document.getElementById('rsUsers');
+                if (elUsers) elUsers.textContent = users.length;
+                var elProducts = document.getElementById('rsProducts');
+                if (elProducts && typeof products !== 'undefined') elProducts.textContent = products.length;
+                var elAvg = document.getElementById('rsAvgOrder');
+                if (elAvg) elAvg.textContent = '₹' + avgOrder.toLocaleString();
+                var elTop = document.getElementById('rsTopCategory');
+                if (elTop) elTop.textContent = topCategory;
+            }
+
+            function setLoginLayoutMode(isLoggedOut) {
+                var grid = document.querySelector('.admin-grid');
+                var main = document.querySelector('.admin-main');
+                if (!grid || !main) return;
+                grid.classList.toggle('unauthenticated', isLoggedOut);
+                main.classList.toggle('centered', isLoggedOut);
+            }
+
+            function activateAdminPage(page) {
+                var pages = ['dashboard', 'products', 'orders', 'feedback', 'results',];
+                pages.forEach(function (name) {
+                    var el = document.getElementById(name + 'Page');
+                    if (el) el.classList.toggle('active', name === page);
+                });
+                document.querySelectorAll('.admin-nav a[data-admin-page]').forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('data-admin-page') === page);
+                });
+                history.replaceState(null, '', '#'+page);
+            }
+
+            function getInitialAdminPage() {
+                var hash = window.location.hash.replace('#', '');
+                var allowed = ['dashboard', 'products', 'orders', 'feedback', 'results'];
+                return allowed.includes(hash) ? hash : 'dashboard';
+            }
+
+            function showDash(show) {
+                document.getElementById('gate').style.display = show ? 'none' : 'block';
+                document.getElementById('dash').classList.toggle('show', show);
+                setLoginLayoutMode(!show);
+                if (show) {
+                    loadAdminBackendData().then(function () {
+                        render();
+                    });
+                    fillCatalogEditor();
+                    updateStoreStatusDisplay();
+                    activateAdminPage(getInitialAdminPage());
+                    if (window.AdminProductConsole) {
+                        window.AdminProductConsole.init();
+                        window.AdminProductConsole.refresh();
+                    }
+                }
+            }
+
+            window.__adminRefreshStats = function () {
+                render();
+            };
+
+            window.__adminSyncCatalogJson = function () {
+                fillCatalogEditor();
+            };
+
+            document.addEventListener('DOMContentLoaded', function () {
+                showDash(isAdminSession());
+
+                document.querySelectorAll('.admin-nav a[data-admin-page]').forEach(function (link) {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        activateAdminPage(link.getAttribute('data-admin-page'));
+                    });
+                });
+
+                document.querySelectorAll('[data-admin-page]').forEach(function (btn) {
+                    if (btn.tagName.toLowerCase() === 'button') {
+                        btn.addEventListener('click', function () {
+                            activateAdminPage(btn.getAttribute('data-admin-page'));
+                        });
+                    }
+                });
+
+                document.getElementById('adLogin').addEventListener('click', async function () {
+                    var pw = document.getElementById('adPass').value;
+                    var err = document.getElementById('adErr');
+                    err.textContent = '';
+                    var login = await adminLogin(pw);
+                    if (login.success) {
+                        sessionStorage.setItem('auraAdminSession', '1');
+                        document.getElementById('adPass').value = '';
+                        showDash(true);
+                    } else {
+                        err.textContent = login.message || 'Incorrect passphrase.';
+                    }
+                });
+
+                document.getElementById('adLogout').addEventListener('click', function () {
+                    adminLogout();
+                    showDash(false);
+                });
+
+                var btnOpenStore = document.getElementById('btnOpenStore');
+                var btnCloseStore = document.getElementById('btnCloseStore');
+                if (btnOpenStore) btnOpenStore.addEventListener('click', function () { setStoreStatus('running'); });
+                if (btnCloseStore) btnCloseStore.addEventListener('click', function () { setStoreStatus('closed'); });
+                updateStoreStatusDisplay();
+
+                document.getElementById('tbOrders').addEventListener('click', function (e) {
+                    var btn = e.target.closest('button[data-act="del-order"]');
+                    if (!btn) return;
+                    var row = btn.closest('tr');
+                    var idx = parseInt(btn.getAttribute('data-index'), 10);
+                    var source = row ? row.getAttribute('data-source') : 'local';
+                    var id = row ? row.getAttribute('data-id') : null;
+                    if (!confirm('Delete this order?')) return;
+                    if (source === 'db' && id) {
+                        deleteBackendOrder(id).then(function (success) {
+                            if (success) {
+                                window.__adminBackendOrders = (window.__adminBackendOrders || []).filter(function (o) { return String(o.id) !== String(id); });
+                                render();
+                            }
+                        });
+                        return;
+                    }
+                    var orders = getOrders();
+                    if (Number.isInteger(idx) && idx >= 0 && idx < orders.length) {
+                        orders.splice(idx, 1);
+                        saveOrders(orders);
+                        render();
+                    }
+                });
+
+                document.getElementById('tbFb').addEventListener('click', function (e) {
+                    var btn = e.target.closest('button[data-act="del-feedback"]');
+                    if (!btn) return;
+                    var row = btn.closest('tr');
+                    var idx = parseInt(btn.getAttribute('data-index'), 10);
+                    var source = row ? row.getAttribute('data-source') : 'local';
+                    var id = row ? row.getAttribute('data-id') : null;
+                    if (!confirm('Delete this feedback entry?')) return;
+                    if (source === 'db' && id) {
+                        deleteBackendFeedback(id).then(function (success) {
+                            if (success) {
+                                window.__adminBackendFeedback = (window.__adminBackendFeedback || []).filter(function (f) { return String(f.id) !== String(id); });
+                                render();
+                            }
+                        });
+                        return;
+                    }
+                    var fb = getFeedback();
+                    if (Number.isInteger(idx) && idx >= 0 && idx < fb.length) {
+                        fb.splice(idx, 1);
+                        saveFeedback(fb);
+                        render();
+                    }
+                });
+
+                window.addEventListener('auraCatalogLoaded', function () {
+                    fillCatalogEditor();
+                    var dash = document.getElementById('dash');
+                    if (dash && dash.classList.contains('show')) {
+                        render();
+                        if (window.AdminProductConsole) window.AdminProductConsole.refresh();
+                    }
+                });
+
+                var catalogSaveBtn = document.getElementById('catalogSave');
+                if (catalogSaveBtn) {
+                    catalogSaveBtn.addEventListener('click', function () {
+                        var msg = document.getElementById('catalogMsg');
+                        if (!msg) return;
+                        msg.textContent = '';
+                        try {
+                            saveAuraCatalogFromTextarea(document.getElementById('catalogJson').value);
+                            msg.style.color = '#166534';
+                            msg.textContent = 'Saved. Reloading…';
+                            setTimeout(function () { location.reload(); }, 400);
+                        } catch (e) {
+                            msg.style.color = '#b42318';
+                            msg.textContent = e.message || 'Invalid JSON.';
+                        }
+                    });
+                }
+                var catalogResetBtn = document.getElementById('catalogReset');
+                if (catalogResetBtn) {
+                    catalogResetBtn.addEventListener('click', function () {
+                        clearAuraCatalogOverride();
+                        location.reload();
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

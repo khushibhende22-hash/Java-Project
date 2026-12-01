@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Aura Jewellery</title>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .stars { display: flex; gap: 0.35rem; margin-bottom: 1.25rem; }
+        .stars button { border: none; background: transparent; font-size: 1.5rem; cursor: pointer; color: #ccc; line-height: 1; padding: 0.15rem; }
+        .stars button.on { color: #d4af37; }
+        .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #1a1a1a; color: #fff; padding: 1rem 1.25rem; border-radius: 12px; font-size: 0.85rem; opacity: 0; transform: translateY(12px); transition: .3s ease; z-index: 200; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="aura-body">
+    <header class="aura-topnav">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <a class="aura-icon-btn" href="shop.html">Bag <span class="aura-pill" data-cart-count>0</span></a>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    <main class="aura-page">
+        <h1>We would love your thoughts</h1>
+        <p class="aura-lead">Tell us about your experience, a piece you loved, or how we can make Aura even more special for you.</p>
+
+        <form id="fbForm" class="aura-card" style="max-width:640px;">
+            <label class="aura-label" for="fbName">Name</label>
+            <input class="aura-input" id="fbName" required autocomplete="name">
+
+            <label class="aura-label" for="fbEmail">Email</label>
+            <input class="aura-input" type="email" id="fbEmail" required autocomplete="email">
+
+            <span class="aura-label">Rating</span>
+            <div class="stars" id="starRow" role="radiogroup" aria-label="Rating">
+                <button type="button" data-star="1" aria-label="1 star">★</button>
+                <button type="button" data-star="2" aria-label="2 stars">★</button>
+                <button type="button" data-star="3" aria-label="3 stars">★</button>
+                <button type="button" data-star="4" aria-label="4 stars">★</button>
+                <button type="button" data-star="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" id="fbRating" value="5">
+
+            <label class="aura-label" for="fbMsg">Message</label>
+            <textarea class="aura-textarea" id="fbMsg" required placeholder="Share details that will help our atelier team."></textarea>
+
+            <button type="submit" class="aura-btn-primary">Send feedback</button>
+        </form>
+    </main>
+
+    <div id="toast" class="toast">Thank you — your note has been recorded.</div>
+    <footer class="aura-footer-mini">© 2026 Aura Jewellery</footer>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        (function () {
+            var rating = 5;
+            function paintStars() {
+                document.querySelectorAll('#starRow button').forEach(function (btn) {
+                    var n = parseInt(btn.getAttribute('data-star'), 10);
+                    btn.classList.toggle('on', n <= rating);
+                });
+                document.getElementById('fbRating').value = String(rating);
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('#starRow button').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        rating = parseInt(btn.getAttribute('data-star'), 10);
+                        paintStars();
+                    });
+                });
+                paintStars();
+
+                document.getElementById('fbForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    appendFeedbackEntry({
+                        name: document.getElementById('fbName').value.trim(),
+                        email: document.getElementById('fbEmail').value.trim(),
+                        rating: rating,
+                        message: document.getElementById('fbMsg').value.trim()
+                    });
+                    e.target.reset();
+                    rating = 5;
+                    paintStars();
+                    var t = document.getElementById('toast');
+                    t.classList.add('show');
+                    setTimeout(function () { t.classList.remove('show'); }, 3200);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

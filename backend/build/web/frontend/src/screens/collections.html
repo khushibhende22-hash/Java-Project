@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Curated Collections</title>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --charcoal: #1A1A1A;
+            --off-white: #FAF9F6;
+            --border-color: #E0E0E0;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--off-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+
+        .logo span { color: var(--primary-gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary-gold); }
+
+        .bag-btn {
+            border: 1px solid var(--charcoal);
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* --- Header --- */
+        .collections-header {
+            text-align: center;
+            padding: 80px 5% 40px;
+        }
+
+        .collections-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .collections-header p {
+            color: #666;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Collections Grid --- */
+        .collections-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 5% 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .collection-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .collection-card:hover .image-box img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card-content p {
+            color: #777;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background-color: var(--primary-gold);
+            color: var(--white);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid var(--primary-gold);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--primary-gold);
+        }
+
+        /* --- Footer (Simple) --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border-color);
+            background: var(--white);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .collections-header h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body class="aura-body">
+
+    <header class="aura-topnav">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <a class="aura-icon-btn" href="shop.html">Bag <span class="aura-pill" data-cart-count>0</span></a>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    <header class="collections-header">
+        <h1>Curated Collections</h1>
+        <p>Handpicked themes for every occasion, designed to celebrate life's most precious moments.</p>
+    </header>
+
+    <main class="collections-container">
+        <!-- Collection 1 -->
+        <article class="collection-card">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=800" alt="The Royal Wedding">
+            </div>
+            <div class="card-content">
+                <h2>The Royal Wedding</h2>
+                <p>Timeless sets designed for the most precious moments of your life. Discover intricate necklaces and matching earrings.</p>
+                <a href="shop.html?cat=Bridal%20Sets" class="btn-gold">Explore bridal sets</a>
+            </div>
+        </article>
+
+        <!-- Collection 2 -->
+        <article class="collection-card">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=800" alt="Minimalist Gold">
+            </div>
+            <div class="card-content">
+                <h2>Minimalist Gold</h2>
+                <p>Elegant pieces that complement your daily lifestyle with grace. Subtle bracelets and everyday bands.</p>
+                <a href="shop.html?cat=Bracelets" class="btn-gold">View Bracelets</a>
+            </div>
+        </article>
+
+        <!-- Collection 3 -->
+        <article class="collection-card">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800" alt="Celestial Rings">
+            </div>
+            <div class="card-content">
+                <h2>Celestial Rings</h2>
+                <p>Inspired by the stars, perfect for gifting your loved ones. Explore our signature collection of diamond and sapphire rings.</p>
+                <a href="shop.html?cat=Rings" class="btn-gold">Discover Rings</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="aura-footer-mini">
+        © 2026 Aura Jewellery · <a href="feedback.html" style="color:inherit;">Feedback</a> · <a href="admin.html" style="color:inherit;">Admin</a>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        // Simple logic to handle clicks if needed or to animate elements on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.collection-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>

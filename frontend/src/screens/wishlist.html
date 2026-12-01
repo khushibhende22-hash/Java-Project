@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Aura Jewellery</title>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; margin-top: 2rem; }
+        .product-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(26,26,26,.06); box-shadow: 0 14px 40px rgba(0,0,0,.04); transition: transform .35s ease; }
+        .product-card:hover { transform: translateY(-6px); }
+        .product-image-wrapper { position: relative; aspect-ratio: 1 / 1.08; background: #faf8f4; overflow: hidden; }
+        .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .product-card:hover .product-image { transform: scale(1.06); }
+        .quick-add { position: absolute; bottom: -52px; left: 0; width: 100%; background: rgba(26,26,26,.92); color: #d4af37; padding: 14px; text-align: center; font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: .14em; cursor: pointer; border: none; transition: bottom .3s ease; text-transform: uppercase; }
+        .product-card:hover .quick-add { bottom: 0; }
+        .product-info { padding: 18px 14px 22px; }
+        .category-label { font-size: 0.68rem; color: #999; text-transform: uppercase; letter-spacing: .16em; }
+        .product-name { font-family: 'Cinzel', serif; font-size: 1.05rem; margin: 6px 0 8px; }
+        .product-price { font-weight: 600; font-size: 1rem; }
+    </style>
+</head>
+<body class="aura-body">
+    <header class="aura-topnav">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <a class="aura-icon-btn" href="shop.html">Bag <span class="aura-pill" data-cart-count>0</span></a>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    <main class="aura-page">
+        <h1>Your wishlist</h1>
+        <p class="aura-lead">Curate pieces you adore, then move them to your bag when you are ready.</p>
+        <p><a class="aura-btn-ghost" href="shop.html">Discover more in the shop</a></p>
+        <div class="product-grid" id="wishlistGrid"></div>
+    </main>
+
+    <footer class="aura-footer-mini">© 2026 Aura Jewellery · Wishlist saved on this device</footer>
+    <script src="../assets/script.js"></script>
+</body>
+</html>

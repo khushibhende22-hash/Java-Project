@@ -1,0 +1,15 @@
+<project name="output_fixed" default="build" basedir=".">
+
+    <target name="clean">
+        <ant dir="backend" antfile="build.xml" target="clean" />
+    </target>
+
+    <target name="build" depends="clean">
+        <ant dir="backend" antfile="build.xml" target="build" />
+    </target>
+
+    <target name="dist" depends="build">
+        <ant dir="backend" antfile="build.xml" target="dist" />
+    </target>
+
+</project>

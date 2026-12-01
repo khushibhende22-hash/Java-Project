@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Aura Jewellery</title>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .checkout-layout { display: grid; gap: 2rem; }
+        @media (min-width: 960px) {
+            .checkout-layout { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+        }
+        .step-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .step-chip { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid #ddd; color: #777; }
+        .step-chip.on { border-color: #1a1a1a; color: #1a1a1a; background: #fff; }
+        .order-lines { font-size: 0.9rem; }
+        .order-line { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid #f0ebe3; }
+        .muted { color: #777; font-size: 0.85rem; }
+        .thanks { text-align: center; padding: 3rem 1rem; }
+        .thanks h2 { font-family: 'Cinzel', serif; margin-bottom: 0.75rem; }
+    </style>
+</head>
+<body class="aura-body">
+    <header class="aura-topnav">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <a class="aura-icon-btn" href="shop.html">Bag <span class="aura-pill" data-cart-count>0</span></a>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    <main class="aura-page">
+        <div id="thanksPanel" class="thanks aura-card" style="display:none;">
+            <h2>Thank you for your order</h2>
+            <p class="muted">Your pieces are being prepared with care. A confirmation has been saved to this device for demo purposes.</p>
+            <p style="margin-top:1.5rem;">
+                <a class="aura-btn-primary" href="shop.html" style="text-decoration:none;display:inline-flex;">Continue shopping</a>
+            </p>
+        </div>
+
+        <div id="checkoutPanel">
+            <h1>Secure checkout</h1>
+            <p class="aura-lead">Review your selection, share delivery details, and confirm. This flow runs entirely in your browser for the demo storefront.</p>
+
+            <div class="step-row">
+                <span class="step-chip on">1 · Details</span>
+                <span class="step-chip on">2 · Delivery</span>
+                <span class="step-chip on">3 · Confirmation</span>
+            </div>
+
+            <div id="emptyCart" class="aura-card" style="display:none;">
+                <p class="muted" style="margin:0;">Your bag is empty.</p>
+                <p style="margin-top:1rem;"><a class="aura-btn-primary" href="shop.html" style="text-decoration:none;display:inline-flex;">Browse the shop</a></p>
+            </div>
+
+            <div id="checkoutAuthGate" class="aura-card" style="display:none;max-width:520px;">
+                <h2 style="font-family:'Cinzel',serif;font-size:1.15rem;margin:0 0 0.75rem;">Sign in required</h2>
+                <p class="muted" style="margin:0 0 1.25rem;">You have items in your bag. Sign in or create an account to enter delivery details and place your order.</p>
+                <a class="aura-btn-primary" href="auth.html?next=checkout.html" style="text-decoration:none;display:inline-flex;margin-right:0.5rem;">Sign in</a>
+                <a class="aura-btn-ghost" href="auth.html?register=1&amp;next=checkout.html" style="text-decoration:none;display:inline-flex;">Create account</a>
+            </div>
+
+            <div id="checkoutFormWrap" class="checkout-layout" style="display:none;">
+                <form id="checkoutForm" class="aura-card">
+                    <h2 style="font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:0.08em;margin:0 0 1rem;">Contact</h2>
+                    <label class="aura-label" for="cxName">Full name</label>
+                    <input class="aura-input" id="cxName" name="name" required autocomplete="name">
+                    <div class="aura-grid-2">
+                        <div>
+                            <label class="aura-label" for="cxEmail">Email</label>
+                            <input class="aura-input" type="email" id="cxEmail" required autocomplete="email">
+                        </div>
+                        <div>
+                            <label class="aura-label" for="cxPhone">Phone</label>
+                            <input class="aura-input" type="tel" id="cxPhone" required autocomplete="tel">
+                        </div>
+                    </div>
+
+                    <h2 style="font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:0.08em;margin:1.5rem 0 1rem;">Shipping</h2>
+                    <label class="aura-label" for="cxLine1">Address line</label>
+                    <input class="aura-input" id="cxLine1" required autocomplete="address-line1">
+                    <div class="aura-grid-2">
+                        <div>
+                            <label class="aura-label" for="cxCity">City</label>
+                            <input class="aura-input" id="cxCity" required>
+                        </div>
+                        <div>
+                            <label class="aura-label" for="cxPin">PIN code</label>
+                            <input class="aura-input" id="cxPin" required pattern="[0-9]{4,10}">
+                        </div>
+                    </div>
+                    <label class="aura-label" for="cxCountry">Country</label>
+                    <select class="aura-select" id="cxCountry" required>
+                        <option value="India">India</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                    </select>
+
+                    <h2 style="font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:0.08em;margin:1.5rem 0 1rem;">Payment</h2>
+                    <label class="muted" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+                        <input type="radio" name="pay" value="card" checked> Card (demo — not charged)
+                    </label>
+                    <label class="muted" style="display:flex;gap:0.5rem;align-items:center;">
+                        <input type="radio" name="pay" value="cod"> Cash on delivery
+                    </label>
+
+                    <button type="submit" class="aura-btn-primary" style="width:100%;margin-top:1.75rem;">Place order</button>
+                </form>
+
+                <aside class="aura-card" style="position:sticky;top:calc(var(--aura-nav-h) + 1rem);">
+                    <h2 style="font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.12em;margin:0 0 1rem;">Order summary</h2>
+                    <div class="order-lines" id="orderLines"></div>
+                    <div style="display:flex;justify-content:space-between;margin-top:1rem;font-weight:600;font-family:'Cinzel',serif;">
+                        <span>Total</span>
+                        <span id="orderTotal">₹0</span>
+                    </div>
+                    <p class="muted" style="margin-top:1rem;font-size:0.75rem;">Taxes included in the demo total. No real payment is processed.</p>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="aura-footer-mini">© 2026 Aura Jewellery · Boutique demo</footer>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        (function () {
+            function qs(name) { return new URLSearchParams(window.location.search).get(name); }
+
+            function renderSummary() {
+                reloadAuraCart();
+                const { lines, total } = getCartBreakdown();
+                const linesEl = document.getElementById('orderLines');
+                const totalEl = document.getElementById('orderTotal');
+                if (!linesEl || !totalEl) return;
+                if (!lines.length) {
+                    linesEl.innerHTML = '';
+                    totalEl.textContent = '₹0';
+                    return;
+                }
+                linesEl.innerHTML = lines.map(function (row) {
+                    return '<div class="order-line"><span>' + escapeHtml(row.product.name) + ' × ' + row.qty + '</span><span>₹' + (row.product.price * row.qty).toLocaleString() + '</span></div>';
+                }).join('');
+                totalEl.textContent = '₹' + total.toLocaleString();
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                if (qs('thanks') === '1') {
+                    document.getElementById('thanksPanel').style.display = 'block';
+                    document.getElementById('checkoutPanel').style.display = 'none';
+                    return;
+                }
+
+                reloadAuraCart();
+                var empty = !cart.length;
+                var gate = document.getElementById('checkoutAuthGate');
+                var needsAuth = !empty && !getUser();
+
+                document.getElementById('emptyCart').style.display = empty ? 'block' : 'none';
+                document.getElementById('checkoutFormWrap').style.display = (!empty && !needsAuth) ? 'grid' : 'none';
+                if (gate) gate.style.display = needsAuth ? 'block' : 'none';
+                if (needsAuth) {
+                    showAuthRequiredModal('checkout');
+                } else if (!empty) {
+                    renderSummary();
+                }
+
+                var form = document.getElementById('checkoutForm');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        if (!getUser()) {
+                            showAuthRequiredModal('checkout');
+                            return;
+                        }
+                        var pay = (form.querySelector('input[name="pay"]:checked') || {}).value || 'card';
+                        submitAuraOrder({
+                            customer: {
+                                name: document.getElementById('cxName').value.trim(),
+                                email: document.getElementById('cxEmail').value.trim(),
+                                phone: document.getElementById('cxPhone').value.trim()
+                            },
+                            shipping: {
+                                line1: document.getElementById('cxLine1').value.trim(),
+                                city: document.getElementById('cxCity').value.trim(),
+                                postal: document.getElementById('cxPin').value.trim(),
+                                country: document.getElementById('cxCountry').value
+                            },
+                            payment: pay
+                        });
+                        window.location.href = 'checkout.html?thanks=1';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

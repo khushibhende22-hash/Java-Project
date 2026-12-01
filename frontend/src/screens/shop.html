@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Exquisite Jewelry Collection</title>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --charcoal: #1A1A1A;
+            --soft-gray: #F4F4F4;
+            --border-color: #E0E0E0;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+
+        .logo span { color: var(--primary-gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary-gold); }
+
+        .bag-btn {
+            border: 1px solid var(--charcoal);
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .bag-btn:hover {
+            background: var(--charcoal);
+            color: var(--primary-gold);
+        }
+
+        /* --- Header Section --- */
+        header {
+            padding: 60px 5% 20px;
+            text-align: left;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .results-count {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- Filters --- */
+        .filter-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 10px 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            background: none;
+            font-family: inherit;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-pill.active {
+            background: var(--charcoal);
+            color: var(--white);
+            border-color: var(--charcoal);
+        }
+
+        .filter-pill:hover:not(.active) {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        /* --- Product Grid --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5% 60px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            aspect-ratio: 1 / 1.1;
+            background: #fdfdfd;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .quick-add {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.9);
+            color: var(--primary-gold);
+            padding: 15px;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .product-card:hover .quick-add {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 20px 5px;
+        }
+
+        .category-label {
+            font-size: 0.7rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--charcoal);
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--charcoal);
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            color: #555;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 0.75rem;
+            line-height: 1.55;
+            min-height: 46px;
+        }
+
+        .product-price span {
+            font-size: 0.8rem;
+            margin-right: 2px;
+        }
+
+        /* --- Cart Sidebar --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0; right: -400px;
+            width: 400px; height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-overlay.open { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .cart-header h2 { font-family: 'Cinzel', serif; }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+        }
+
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+
+        .checkout-btn {
+            background: var(--charcoal);
+            color: var(--primary-gold);
+            width: 100%;
+            padding: 18px;
+            border: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .overlay-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay-bg.show { display: block; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .cart-overlay { width: 100%; right: -100%; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body class="aura-body">
+
+    <header class="aura-topnav">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <button type="button" class="aura-icon-btn" id="openCart">Bag <span class="aura-pill" data-cart-count>0</span></button>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    <header>
+        <h1 id="collectionTitle">All Jewellery</h1>
+        <p class="results-count" id="shopCount">Our entire boutique collection</p>
+
+        <div class="filter-container" id="shopFilterBar" aria-label="Filter by category"></div>
+    </header>
+
+    <main class="product-grid" id="productGrid">
+        <!-- Products will be generated by JS -->
+    </main>
+
+    <!-- Shopping Sidebar -->
+    <div class="overlay-bg" id="overlay"></div>
+    <div class="cart-overlay" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Bag</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartContent">
+            <p style="color: #999; text-align: center; margin-top: 50px;">Your bag is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-family: Cinzel; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button type="button" class="checkout-btn" onclick="goToCheckout()">Proceed to checkout</button>
+        </div>
+    </div>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        // Cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const openCartBtn = document.getElementById('openCart');
+            const closeCartBtn = document.getElementById('closeCart');
+            const overlay = document.getElementById('overlay');
+
+            if (openCartBtn) {
+                openCartBtn.addEventListener('click', function() {
+                    openCartPanel();
+                });
+            }
+
+            if (closeCartBtn) {
+                closeCartBtn.addEventListener('click', function() {
+                    closeCartPanel();
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', function() {
+                    closeCartPanel();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

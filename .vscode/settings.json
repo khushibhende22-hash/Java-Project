@@ -1,0 +1,9 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "backend/lib/gson-2.10.1.jar",
+        "backend/lib/javax.servlet-api-4.0.1.jar",
+        "backend/lib/mysql-connector-java-8.0.33.jar",
+        "backend/lib/servlet-api.jar"
+    ]
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Aura Jewellery</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #996515;
+            --charcoal: #121212;
+            --soft-white: #F9F9F9;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--charcoal);
+            color: var(--soft-white);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            background: #fff;
+        }
+
+        /* Brand Section (Left Side) */
+        .brand-section {
+            flex: 1.2;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=2070') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(18, 18, 18, 0.8) 0%, rgba(18, 18, 18, 0.2) 100%);
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+        }
+
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            letter-spacing: 8px;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .brand-tagline {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Login Section (Right Side) */
+        .login-section {
+            flex: 0.8;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--charcoal);
+            position: relative;
+        }
+
+        .auth-mini-nav {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .auth-mini-nav a {
+            color: #888;
+            text-decoration: none;
+        }
+
+        .auth-mini-nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 0;
+            background: none;
+            border: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #999;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-gold);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .tab-panel {
+            display: block;
+        }
+
+        .tab-panel.hidden {
+            display: none;
+        }
+
+        .tab-btn.bg-yellow-500 {
+            color: var(--primary-gold) !important;
+        }
+
+        .tab-btn.bg-yellow-500::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--charcoal);
+        }
+
+        .form-header p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .auth-field {
+            margin-bottom: 1.35rem;
+        }
+
+        .auth-label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 0.45rem;
+        }
+
+        .auth-input {
+            display: block;
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--charcoal);
+            background: #faf9f7;
+            border: 1px solid #e4dfd6;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .auth-input::placeholder {
+            color: #aaa;
+        }
+
+        .auth-input:hover {
+            border-color: #cfc8bc;
+        }
+
+        .auth-input:focus {
+            border-color: var(--primary-gold);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Neutralise Chrome / Edge autofill yellow-blue and keep label readable */
+        .auth-input:-webkit-autofill,
+        .auth-input:-webkit-autofill:hover,
+        .auth-input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--charcoal) !important;
+            caret-color: var(--charcoal);
+            box-shadow: 0 0 0 1000px #faf9f7 inset !important;
+            border: 1px solid #e4dfd6;
+            transition: background-color 99999s ease-out 0s;
+        }
+
+        .auth-input:-webkit-autofill:focus {
+            box-shadow: 0 0 0 1000px #fff inset, 0 0 0 3px rgba(212, 175, 55, 0.18) !important;
+            border-color: var(--primary-gold);
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+            accent-color: var(--primary-gold);
+        }
+
+        .forgot-pass {
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--charcoal);
+            color: var(--primary-gold);
+            border: 1px solid var(--charcoal);
+            border-radius: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 25px;
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary-gold);
+            color: #fff;
+        }
+
+        .social-login {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .social-text {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .social-text::before, .social-text::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #eee;
+        }
+
+        .social-text::before { left: 0; }
+        .social-text::after { right: 0; }
+
+        .create-account {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        .create-account a {
+            color: var(--primary-gold);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Success Message Overlay */
+        #messageBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            background: var(--primary-gold);
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: translateY(-100px);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        #messageBox.show {
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .brand-section {
+                display: none;
+            }
+            .login-section {
+                flex: 1;
+                background: var(--soft-white);
+            }
+            body {
+                background: var(--soft-white);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="messageBox">Login Successful</div>
+
+    <div class="container">
+        <!-- Brand Side -->
+        <div class="brand-section">
+            <div class="brand-content">
+                <h1 class="brand-logo">AURA.</h1>
+                <p class="brand-tagline">Crafting timeless elegance and bespoke luxury since 1924. Sign in to access your private collection.</p>
+            </div>
+        </div>
+
+    
+        <div class="login-section">
+            <nav class="auth-mini-nav" aria-label="Quick links">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <div class="form-container">
+                <div class="tabs">
+                    <button class="tab-btn bg-yellow-500 text-white" onclick="switchAuthTab('login')" id="btnLoginTab">Login</button>
+                    <button class="tab-btn" onclick="switchAuthTab('register')" id="btnRegisterTab">Register</button>
+                </div>
+
+                <div id="loginPanel" class="tab-panel">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Enter your credentials to continue to the vault.</p>
+                    </div>
+
+                    <form id="loginForm" onsubmit="return loginUser(event)">
+                        <div class="auth-field">
+                            <label class="auth-label" for="loginEmail">Email address</label>
+                            <input class="auth-input" type="email" id="loginEmail" name="email" required autocomplete="email" placeholder="you@example.com" inputmode="email">
+                        </div>
+
+                        <div class="auth-field">
+                            <label class="auth-label" for="loginPassword">Password</label>
+                            <input class="auth-input" type="password" id="loginPassword" name="password" required autocomplete="current-password" placeholder="Enter your password">
+                        </div>
+
+                        <div class="options-row">
+                            <label class="remember-me">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" class="forgot-pass">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="login-btn">Unlock Vault</button>
+                    </form>
+                </div>
+
+                <div id="registerPanel" class="tab-panel hidden">
+                    <div class="form-header">
+                        <h2>Join the Vault</h2>
+                        <p>Create your account to access exclusive collections.</p>
+                    </div>
+
+                    <form id="registerForm" onsubmit="return registerUser(event)">
+                        <div class="auth-field">
+                            <label class="auth-label" for="regName">Full name</label>
+                            <input class="auth-input" type="text" id="regName" name="full_name" required autocomplete="name" placeholder="Your name">
+                    </div>
+
+                        <div class="auth-field">
+                            <label class="auth-label" for="regEmail">Email address</label>
+                            <input class="auth-input" type="email" id="regEmail" name="email" required autocomplete="email" placeholder="you@example.com" inputmode="email">
+                        </div>
+
+                        <div class="auth-field">
+                            <label class="auth-label" for="regPassword">Password</label>
+                            <input class="auth-input" type="password" id="regPassword" name="password" required autocomplete="new-password" placeholder="Create a strong password">
+                        </div>
+
+                        <button type="submit" class="login-btn">Create Account</button>
+                    </form>
+                </div>
+
+                <p id="authMessage" class="text-center" style="margin-top:1rem; color:#dc2626;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/script.js"></script>
+</body>
+</html>

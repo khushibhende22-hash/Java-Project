@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Jewellery | Elegance Redefined</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --dark-charcoal: #1a1a1a;
+            --soft-cream: #fdfbf7;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--dark-charcoal);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-section {
+            position: relative;
+            height: 90vh;
+            min-height: 420px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: #0a0a0a;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            pointer-events: none;
+            background: #0a0a0a;
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.35) 0%,
+                rgba(0, 0, 0, 0.5) 50%,
+                rgba(0, 0, 0, 0.55) 100%
+            );
+            pointer-events: none;
+        }
+
+        .hero-section .hero-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .gold-btn {
+            background-color: var(--primary-gold);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .gold-btn:hover {
+            background-color: #b8962e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .aura-bag-fab {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 90;
+        }
+
+        #cartSidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: min(100%, 400px);
+            height: 100%;
+            background: #fff;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.08);
+            z-index: 120;
+            transition: right 0.35s ease;
+            padding: 2rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cartSidebar.open { right: 0; }
+
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            z-index: 110;
+        }
+
+        #overlay.show { display: block; }
+
+        .product-card {
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 10px; }
+    </style>
+</head>
+<body class="aura-body">
+
+    <header class="aura-topnav" id="navbar">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <button type="button" class="aura-icon-btn" id="openCartHome">Bag <span class="aura-pill" data-cart-count>0</span></button>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    
+    <header class="hero-section relative">
+        <video
+            id="heroBgVideo"
+            class="hero-bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+        >
+            <source src="../assets/Videos/11353208-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-bg-overlay" aria-hidden="true"></div>
+        <div class="container mx-auto px-6 hero-inner">
+            <p class="uppercase tracking-[0.4em] text-sm mb-4 animate-pulse">Elegance in every detail</p>
+            <h1 class="text-5xl md:text-8xl mb-8 leading-tight">Divine Jewellery <br> <span class="italic">Collections</span></h1>
+            <a href="shop.html" class="gold-btn inline-block text-white px-10 py-4 uppercase text-xs font-bold rounded-sm">
+                Shop The Collection
+            </a>
+        </div>
+    </header>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div class="reveal">
+                <h3 class="text-xl mb-2 font-semibold">Ethically Sourced</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">We ensure every stone is sourced responsibly and sustainably.</p>
+            </div>
+            <div class="reveal" style="transition-delay: 0.2s;">
+                <h3 class="text-xl mb-2 font-semibold">Custom Design</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Work with our master artisans to create a piece unique to you.</p>
+            </div>
+            <div class="reveal" style="transition-delay: 0.4s;">
+                <h3 class="text-xl mb-2 font-semibold">Lifetime Warranty</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Aura pieces are built to last generations, backed by our promise.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="collections" class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl mb-2">Featured Collections</h2>
+                    <div class="w-20 h-1 bg-[#d4af37]"></div>
+                </div>
+                <a href="collections.html" class="uppercase text-xs tracking-widest border-b border-black pb-1 hover:text-[#d4af37] hover:border-[#d4af37] transition">View All</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8" id="homeFeaturedGrid">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#1a1a1a] text-white py-24">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 reveal bg-[#2a2a2a] rounded-sm overflow-hidden">
+                <img
+                    src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&q=85&w=1200&h=900"
+                    alt="Fine jewellery craftsmanship at the Aura atelier"
+                    class="w-full h-full min-h-[280px] md:min-h-[420px] object-cover object-center shadow-2xl"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=85&w=1200&h=900';"
+                >
+            </div>
+            <div class="md:w-1/2 reveal" style="transition-delay: 0.3s;">
+                <h2 class="text-4xl md:text-5xl mb-6">Crafting Legacies Since 1994</h2>
+                <p class="text-gray-400 leading-relaxed mb-8 text-lg">
+                    At Aura, we believe jewellery is more than an accessory—it's an emotion, a milestone, and a legacy. Every piece in our collection is handcrafted by artisans with decades of experience, using only the finest materials.
+                </p>
+                <a href="story.html" class="border-b-2 border-[#d4af37] pb-2 text-[#d4af37] uppercase text-sm tracking-[0.2em] font-bold hover:text-white hover:border-white transition">Read Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-16">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="text-2xl font-bold tracking-widest serif uppercase mb-6">
+                    Aura<span class="text-[#d4af37]">.</span>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining luxury through timeless elegance and sustainable craftsmanship.</p>
+            </div>
+            <div>
+                <h5 class="font-bold uppercase text-xs tracking-widest mb-6">Shop</h5>
+                <ul class="text-gray-500 text-sm space-y-3">
+                    <li><a href="shop.html" class="hover:text-black">New Arrivals</a></li>
+                    <li><a href="shop.html" class="hover:text-black">Best Sellers</a></li>
+                    <li><a href="collections.html" class="hover:text-black">Wedding</a></li>
+                    <li><a href="shop.html" class="hover:text-black">Men's Jewellery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold uppercase text-xs tracking-widest mb-6">Customer Care</h5>
+                <ul class="text-gray-500 text-sm space-y-3">
+                    <li><a href="#" class="hover:text-black">Shipping & Returns</a></li>
+                    <li><a href="#" class="hover:text-black">Size Guide</a></li>
+                    <li><a href="#" class="hover:text-black">Track Order</a></li>
+                    <li><a href="feedback.html" class="hover:text-black">Contact &amp; feedback</a></li>
+                    <li><a href="checkout.html" class="hover:text-black">Checkout</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold uppercase text-xs tracking-widest mb-6">Join the Aura Club</h5>
+                <p class="text-gray-500 text-sm mb-4">Receive early access to new collections and exclusive offers.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Email Address" class="bg-gray-100 border-none px-4 py-3 text-sm w-full focus:ring-1 focus:ring-[#d4af37] outline-none">
+                    <button class="bg-black text-white px-6 py-3 text-xs uppercase font-bold tracking-widest">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-gray-100 text-center text-xs text-gray-400 uppercase tracking-widest">
+            &copy; 2026 Aura Jewellery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div id="overlay"></div>
+    <aside id="cartSidebar" aria-label="Shopping bag">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;border-bottom:1px solid #eee;padding-bottom:1rem;">
+            <h2 class="serif text-xl">Your bag</h2>
+            <button type="button" id="closeCartHome" style="background:none;border:none;font-size:1.5rem;cursor:pointer;line-height:1;">&times;</button>
+        </div>
+        <div id="cartContent" style="flex:1;overflow-y:auto;"></div>
+        <div style="border-top:1px solid #eee;padding-top:1rem;margin-top:auto;">
+            <div class="flex justify-between items-center serif text-lg mb-4">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button type="button" class="gold-btn w-full text-white py-4 uppercase text-xs font-bold tracking-widest" onclick="goToCheckout()">Proceed to checkout</button>
+        </div>
+    </aside>
+
+    <div id="notification" class="fixed bottom-10 right-10 bg-black text-white px-6 py-4 rounded-lg transform translate-y-32 opacity-0 transition-all duration-300 z-[100]">
+        Added to your bag
+    </div>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        // Scroll Animation Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (!nav) return;
+            if (window.pageYOffset > 50) nav.classList.add('shadow-md');
+            else nav.classList.remove('shadow-md');
+        };
+
+        function showBagToast() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(function () {
+                notification.classList.add('translate-y-32', 'opacity-0');
+            }, 2600);
+        }
+
+        const origAddToBag = window.addToBag;
+        window.addToBag = function (id) {
+            if (origAddToBag(id)) showBagToast();
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var o = document.getElementById('openCartHome');
+            var c = document.getElementById('closeCartHome');
+            var ov = document.getElementById('overlay');
+            if (o) o.addEventListener('click', openCartPanel);
+            if (c) c.addEventListener('click', closeCartPanel);
+            if (ov) ov.addEventListener('click', closeCartPanel);
+
+            var hero = document.getElementById('heroBgVideo');
+            if (hero) {
+                hero.muted = true;
+                hero.setAttribute('muted', '');
+                hero.addEventListener('ended', function () {
+                    hero.currentTime = 0;
+                    hero.play().catch(function () {});
+                });
+                hero.play().catch(function () {});
+                document.addEventListener('visibilitychange', function () {
+                    if (!document.hidden && hero.paused) hero.play().catch(function () {});
+                });
+            }
+        });
+
+        window.addEventListener('load', function () {
+            reveal();
+        });
+    </script>
+</body>
+</html>

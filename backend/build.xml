@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="JewelryShop" default="build" basedir=".">
+
+    <!-- Directories -->
+    <property name="src.dir" value="src/java"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="build.web.dir" value="${build.dir}/web"/>
+    <property name="webinf.dir" value="${build.web.dir}/WEB-INF"/>
+    <property name="lib.dir" value="lib"/>
+
+    <!-- Clean -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <!-- Compile -->
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false">
+            <classpath>
+                <fileset dir="${lib.dir}" includes="*.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- Prepare webapp structure -->
+    <target name="prepare-web" depends="compile">
+        <mkdir dir="${webinf.dir}/classes"/>
+        <mkdir dir="${webinf.dir}/lib"/>
+
+        <copy todir="${webinf.dir}/classes">
+            <fileset dir="${classes.dir}" includes="**/*.class"/>
+        </copy>
+        <copy todir="${webinf.dir}/classes">
+            <fileset dir="${src.dir}" excludes="**/*.java"/>
+        </copy>
+
+        <copy todir="${webinf.dir}/lib">
+            <fileset dir="${lib.dir}" includes="*.jar"/>
+        </copy>
+
+        <!-- Include frontend static files so Tomcat can serve the client app -->
+        <copy todir="${build.web.dir}">
+            <fileset dir=".." includes="frontend/**"/>
+        </copy>
+    </target>
+
+    <!-- Build -->
+    <target name="build" depends="clean, prepare-web">
+        <echo message="BUILD SUCCESSFUL"/>
+    </target>
+
+    <target name="dist" depends="build">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/JewelleryShopWeb.war" basedir="${build.web.dir}"/>
+    </target>
+
+</project>

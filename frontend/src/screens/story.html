@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Aura Jewellery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/aura-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --cream: #F9F6F0;
+            --dark: #1A1A1A;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-text { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* Custom luxury scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image decorative frame */
+        .image-frame {
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+            transition: 0.5s ease;
+        }
+
+        .image-frame:hover::after {
+            top: 10px;
+            left: 10px;
+            right: -10px;
+            bottom: -10px;
+        }
+
+        /* Nav hover effect */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Floating effect for stats */
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+        .stat-card:hover {
+            border-bottom: 3px solid var(--gold);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="aura-body">
+
+    <header class="aura-topnav">
+        <a class="aura-logo" href="home.html">Aura<span>.</span></a>
+        <ul class="aura-topnav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="auth.html">Account</a></li>
+        </ul>
+        <div class="aura-topnav-actions">
+            <a class="aura-icon-btn" href="wishlist.html">♥ <span class="aura-pill" data-wishlist-count>0</span></a>
+            <a class="aura-icon-btn" href="shop.html">Bag <span class="aura-pill" data-cart-count>0</span></a>
+            <span id="auraAccountSlot"></span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                
+                <!-- Image Side -->
+                <div class="w-full md:w-1/2 reveal">
+                    <div class="image-frame">
+                        <!-- Using a high-quality placeholder for a jewelry workspace -->
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&q=80&w=1000" 
+                             alt="Artisan Crafting" 
+                             class="w-full h-[500px] object-cover grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="w-full md:w-1/2 space-y-8 reveal" style="transition-delay: 0.2s;">
+                    <div>
+                        <span class="text-gold uppercase tracking-[0.3em] text-xs font-semibold">Since 2025</span>
+                        <h1 class="text-5xl md:text-6xl mt-4 leading-tight">Crafting Dreams with <br><i class="serif font-light">Precious Metals</i></h1>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed text-lg max-w-xl">
+                        Aura Jewellery was born from a passion for timeless elegance and modern craftsmanship. Founded by <strong>Khushi & Bhumeshwari</strong>, we believe that every piece of jewellery tells a unique story—one of love, milestone, and heritage.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-8 py-4">
+                        <div class="stat-card">
+                            <div class="text-3xl serif mb-1">100<span class="text-sm align-top text-gold">%</span></div>
+                            <div class="text-xs uppercase tracking-widest text-gray-500">Pure Gold</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-3xl serif mb-1">500<span class="text-sm align-top text-gold">+</span></div>
+                            <div class="text-xs uppercase tracking-widest text-gray-500">Handmade Designs</div>
+                        </div>
+                    </div>
+
+                    <button onclick="window.location.href='collections.html'" class="bg-gold text-white px-10 py-5 text-sm uppercase tracking-[0.2em] font-semibold hover:bg-black transition-all duration-500 transform hover:scale-105 shadow-xl">
+                        Explore Our Collections
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="py-24 bg-white reveal">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto italic text-2xl md:text-3xl serif text-gray-700 leading-relaxed">
+                "Jewellery is not just an ornament; it is a legacy passed through generations, a silent witness to our most beautiful moments."
+            </div>
+            <div class="mt-8 text-gold font-semibold tracking-widest">— KHUSHI & BHUMESHWARI, FOUNDER</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="aura-footer-mini">
+        © 2026 Aura Jewellery · Excellence in every sparkle
+    </footer>
+
+    <script src="../assets/script.js"></script>
+    <script>
+        // Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        
+        // Initial check on load
+        window.addEventListener('load', function () {
+            reveal();
+        });
+    </script>
+</body>
+</html>
