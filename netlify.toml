@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is plain HTML/CSS/JS in frontend/src, so there is no build step.
+# The Java servlet backend in /backend (Ant/NetBeans WAR) cannot run on Netlify
+# and is not part of this deploy.
+[build]
+  publish = "frontend/src"
+  command = "echo 'Static site: no build step required'"
+
+# Pages live in /screens and load assets via ../assets/, so send visitors
+# from the site root to the home page (a redirect, not a rewrite, so those
+# relative paths keep resolving).
+[[redirects]]
+  from = "/"
+  to = "/screens/home.html"
+  status = 302
